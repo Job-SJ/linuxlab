@@ -110,6 +110,7 @@ function Workspace({ course, exercise }: { course: Course; exercise: Exercise })
     if (state.status !== 'ready' || !practical || unavailable) {
       setDirectory(undefined)
       setPhase('waiting')
+      setReport(undefined)
       return
     }
     let current = true
@@ -131,14 +132,16 @@ function Workspace({ course, exercise }: { course: Course; exercise: Exercise })
     setReport(undefined)
     try {
       const result = await engine.validate(exercise)
-      setReport(result)
+      if (runtime.getState() === state) setReport(result)
       if (result.success) updateProgress((current) => ({
         ...current, completed: { ...current.completed, [exercise.key]: new Date().toISOString() },
       }))
     } catch (error) {
-      setReport({ success: false, message: error instanceof Error ? error.message : String(error) })
+      if (runtime.getState() === state) {
+        setReport({ success: false, message: error instanceof Error ? error.message : String(error) })
+      }
     } finally {
-      setPhase('ready')
+      if (runtime.getState() === state) setPhase('ready')
     }
   }
 
@@ -148,10 +151,13 @@ function Workspace({ course, exercise }: { course: Course; exercise: Exercise })
     setReport(undefined)
     setCapture('')
     try {
-      setDirectory(await engine.prepare(exercise, true))
+      const cwd = await engine.prepare(exercise, true)
+      if (runtime.getState() !== state) return
+      setDirectory(cwd)
       setPhase('ready')
       setReport({ success: true, message: 'De werkmap is opnieuw voorbereid.' })
     } catch (error) {
+      if (runtime.getState() !== state) return
       setPhase('error')
       setReport({ success: false, message: error instanceof Error ? error.message : String(error) })
     }
@@ -173,7 +179,7 @@ function Workspace({ course, exercise }: { course: Course; exercise: Exercise })
         <div className="exercise-kicker">{practical ? <Terminal size={15} /> : <BookOpen size={15} />}{typeLabels[exercise.type]}<span>·</span><Clock3 size={14} />{exercise.estimatedMinutes} min<span>·</span>{difficultyLabels[exercise.difficulty]}</div>
         <h1>{exercise.title}</h1>
         <p className="exercise-description">{exercise.description}</p>
-        {completed && <span className="completed-label"><CircleCheck size={15} />Voltooid</span>}
+        {completed && <span className="completed-label"><CircleCheck size={15} />{practical ? 'Eerder voltooid' : 'Voltooid'}</span>}
         <div className="exercise-objectives"><h2><Target size={17} /> Leerdoelen</h2><ul>{exercise.objectives.map((objective) => <li key={objective}>{objective}</li>)}</ul></div>
         <Markdown source={exercise.markdown} />
         <Hints exercise={exercise} />

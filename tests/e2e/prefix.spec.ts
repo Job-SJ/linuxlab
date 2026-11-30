@@ -7,9 +7,17 @@ test('production assets, direct routes, refresh, and real runtime under /linuxla
   await page.getByRole('link', { name: 'Start met leren' }).click()
   expect(page.url()).toBe(new URL(firstExercise, baseURL).href)
   const root = new URL('./', baseURL)
-  const disk = await request.get(new URL('runtime/debian.erofs', root).href, { headers: { Range: 'bytes=0-4095' } })
-  expect(disk.status()).toBe(206)
-  expect((await disk.body()).length).toBe(4096)
+  const image = new URL('runtime/debian.erofs', root).href
+  const range = { Range: 'bytes=8192-12287' }
+  const identity = await request.get(image, { headers: { ...range, 'Accept-Encoding': 'identity' } })
+  const negotiated = await request.get(image, { headers: { ...range, 'Accept-Encoding': 'zstd, gzip' } })
+  for (const disk of [identity, negotiated]) {
+    expect(disk.status()).toBe(206)
+    expect(disk.headers()['content-range']).toMatch(/^bytes 8192-12287\/\d+$/)
+  }
+  const bytes = await identity.body()
+  expect(bytes.length).toBe(4096)
+  expect((await negotiated.body()).equals(bytes)).toBe(true)
   const wasm = page.waitForResponse((response) => response.url().startsWith(new URL('assets/unkernel-', root).href) && response.url().endsWith('.wasm'))
   const worker = page.waitForEvent('worker')
   const response = await page.reload()
@@ -22,7 +30,7 @@ test('production assets, direct routes, refresh, and real runtime under /linuxla
   await check(page).click()
   await expect(page.getByText('De map en het welkomstbestand zijn correct.')).toBeVisible()
   await page.reload()
-  await expect(page.getByText('Voltooid', { exact: true })).toBeVisible()
+  await expect(page.getByText('Eerder voltooid', { exact: true })).toBeVisible()
   await boot(page)
   await check(page).click()
   await expect(page.getByText('De map en het welkomstbestand zijn correct.')).toBeVisible()

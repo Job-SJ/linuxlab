@@ -129,8 +129,14 @@ export class UnkernelRuntime implements LinuxRuntime {
   }
 
   terminal(cols: number, rows: number, cwd?: string) {
-    return this.readyVm().spawn(this.capabilities.has('bash') ? '/bin/bash' : '/bin/sh', ['-i'], {
-      cols, rows, cwd, env: cwd ? { PROMPT_DIRTRIM: '1' } : undefined,
+    const bash = this.capabilities.has('bash')
+    return this.readyVm().spawn(bash ? '/bin/bash' : '/bin/sh', ['-i'], {
+      cols, rows, cwd,
+      env: {
+        // Flush guest writes before Bash displays the next prompt, even on a quick reload.
+        ...(bash && { PROMPT_COMMAND: '/bin/sync' }),
+        ...(cwd && { PROMPT_DIRTRIM: '1' }),
+      },
     })
   }
 

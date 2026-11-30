@@ -24,11 +24,12 @@ export function feedback(result: CommandResult, passed: string, failed: string) 
 const runInDirectory = (directory: string, script: string) =>
   `cd -- ${quote(directory)} && /bin/bash -c ${quote(script)}`
 
-function safeDirectory(directory: string) {
+function safeDirectory(directory: string, reset = false) {
   return `target=${quote(directory)}
 parent=$(dirname -- "$target")
-# Reject symbolic links anywhere in the path before touching the exercise.
-if [[ $(realpath -m -- "$target") != "$target" ]]; then
+# Reset can unlink a symlink at the exercise path without traversing it.
+checked="${reset ? '$parent' : '$target'}"
+if [[ $(realpath -m -- "$checked") != "$checked" ]]; then
   echo 'Een onderdeel van het oefenpad is een symbolische link.' >&2
   exit 1
 fi
@@ -64,7 +65,7 @@ export class ExerciseEngine {
       this.check(exercise)
       const directory = exerciseDirectory(exercise)
       const result = await this.runtime.exec(`set -euo pipefail
-${safeDirectory(directory)}
+${safeDirectory(directory, reset)}
 ${reset ? 'rm -rf -- "$target"' : ''}
 mkdir -p -- "$target"
 if [[ ! -f "$target/.linuxlab-prepared-v1" ]]; then

@@ -44,7 +44,7 @@ Guest networking is disabled by default. The included practical exercises work w
 
 An operator can configure an existing, access-controlled Wisp proxy using `VITE_WISP_URL`. This URL is visible in the build. Use `wss://` on HTTPS sites and restrict proxy access and destinations as appropriate for the deployment. LinuxLab ships no proxy. The SDK's Wisp transport has TCP and DNS limitations, including emulated DNS answers, no TCP half-close forwarding, and no general inbound guest connections. See the [pinned upstream networking and known limits](https://github.com/pithings/unkernel/blob/61519ce4e5ce3a34fe06d72844a40dbe188673da/README.md#-known-limits).
 
-The Debian image uses Unkernel's init. Lessons on systemd, SSH connectivity, hardware-specific tooling, and Apache configuration are theory. The app does not start a network-facing Apache or SSH server. Browser workers and guest file writes can be lost if a browser force-quits before the disk has flushed. Terminal screenshots and PDF reports are deferred.
+The Debian image uses Unkernel's init. Lessons on systemd, SSH connectivity, hardware-specific tooling, and Apache configuration are theory. The app does not start a network-facing Apache or SSH server. The default Bash shell flushes guest writes before redisplaying its prompt. Reloading while a command is running or background writes are pending can lose unflushed data. Terminal screenshots and PDF reports are deferred.
 
 ## Configuration
 
@@ -115,6 +115,8 @@ Progress and preferences use versioned LocalStorage schemas. Course progress, an
 
 Guest files live on Unkernel's separate IndexedDB disks. An exercise reset removes its working files, while a Linux environment reset removes all files on its disk. A progress reset clears completion and evidence. Browser storage is scoped to the origin and deployment path. Moving between root and subdirectory builds, browser profiles, or hostnames can make existing data inaccessible. Clearing site data removes both progress and Linux files. The progress export contains no disk image.
 
+**Eerder voltooid** records a prior successful check or imported completion. Editing or resetting the guest files leaves that record in place. Use **Controleer oefening** to validate the files that exist now.
+
 ## Docker deployment
 
 Compose builds and starts the root deployment.
@@ -145,7 +147,7 @@ liron.wtf {
 }
 ```
 
-`handle_path` strips the prefix for Nginx. The browser still sees `/linuxlab/` on application routes, hashed build assets, and the disk image. The same Nginx configuration also serves a root build. Keep ordinary SPA fallback for route refreshes and exact-file handling for the asset and runtime directories. Vite can also preview a subdirectory build directly.
+`handle_path` strips the prefix for Nginx. The browser still sees `/linuxlab/` on application routes, hashed build assets, and the disk image. Keep existing site handlers in place. Preserve Nginx's cross-origin isolation headers and pass through range requests to the image. If Caddy runs in a container, use a reachable upstream on a shared network, such as `linuxlab:8080`. Its loopback address refers to the Caddy container. Vite can also preview a subdirectory build directly.
 
 ```sh
 APP_BASE_PATH=/linuxlab/ npm run build
