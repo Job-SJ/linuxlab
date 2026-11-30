@@ -1,0 +1,23 @@
+{
+  "id": "eerste-commando",
+  "title": "Je eerste commando’s",
+  "description": "Maak je eerste bestanden en mappen in de terminal.",
+  "difficulty": "beginner",
+  "estimatedMinutes": 5,
+  "objectives": [
+    "Maak een map en schrijf tekst naar een bestand vanuit Bash."
+  ],
+  "type": "practical",
+  "instructions": "instructions.md",
+  "hints": [
+    "Met mkdir maak je een map.",
+    "Met > schrijf je de uitvoer van printf naar een bestand."
+  ],
+  "completion": "validation",
+  "validation": "validate.sh",
+  "capabilities": [
+    "bash",
+    "debian"
+  ],
+  "solution": "solution.md"
+}

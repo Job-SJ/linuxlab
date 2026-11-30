@@ -1,0 +1,22 @@
+{
+  "id": "pakket-bestanden",
+  "title": "Bestanden van een Debian-pakket",
+  "description": "Onderzoek een lokaal geïnstalleerd pakket zonder netwerk.",
+  "difficulty": "beginner",
+  "estimatedMinutes": 7,
+  "objectives": [
+    "Gebruik dpkg om pakketbestanden op te vragen en command -v om Bash te vinden."
+  ],
+  "type": "practical",
+  "instructions": "instructions.md",
+  "hints": [
+    "Met dpkg -L bash zie je de bestanden van het pakket.",
+    "command -v bash geeft het opgeloste pad."
+  ],
+  "completion": "validation",
+  "validation": "validate.sh",
+  "capabilities": [
+    "bash",
+    "debian"
+  ]
+}

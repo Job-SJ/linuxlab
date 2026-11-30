@@ -1,0 +1,14 @@
+{
+  "id": "services-en-logs",
+  "title": "Services, koppelingen en logboeken",
+  "description": "Lees hoe je een regulier Linux-systeem onderzoekt.",
+  "difficulty": "beginner",
+  "estimatedMinutes": 6,
+  "objectives": [
+    "Onderscheid een actieve service van een service die automatisch opstart."
+  ],
+  "type": "open",
+  "instructions": "instructions.md",
+  "hints": [],
+  "completion": "written-answer"
+}

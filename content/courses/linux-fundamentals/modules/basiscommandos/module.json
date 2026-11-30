@@ -1,0 +1,12 @@
+{
+  "id": "basiscommandos",
+  "title": "Basiscommando’s",
+  "description": "Navigeer door het bestandssysteem en leer opdrachten combineren.",
+  "exercises": [
+    "eerste-commando",
+    "bestanden-vinden",
+    "tekst-filteren",
+    "links-maken",
+    "shell-en-path"
+  ]
+}

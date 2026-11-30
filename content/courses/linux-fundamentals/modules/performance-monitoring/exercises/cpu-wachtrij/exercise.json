@@ -1,0 +1,30 @@
+{
+  "id": "cpu-wachtrij",
+  "title": "Wachten op de CPU",
+  "description": "Interpreteer de metingen in vmstat.",
+  "difficulty": "beginner",
+  "estimatedMinutes": 4,
+  "objectives": [
+    "Herken waarop de kolom r betrekking heeft."
+  ],
+  "type": "choice",
+  "instructions": "instructions.md",
+  "hints": [],
+  "completion": "correct-choice",
+  "options": [
+    {
+      "id": "runnable",
+      "label": "Processen die draaien of klaarstaan om op een CPU te draaien."
+    },
+    {
+      "id": "disk",
+      "label": "Processen die wachten op opslag-I/O."
+    },
+    {
+      "id": "switches",
+      "label": "Het aantal contextwissels per seconde."
+    }
+  ],
+  "correctOption": "runnable",
+  "feedback": "De kolom r telt runnable taken. Geblokkeerde processen staan onder b en contextwissels onder cs."
+}

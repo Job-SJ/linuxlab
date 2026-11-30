@@ -1,0 +1,16 @@
+services:
+  linuxlab:
+    build:
+      context: .
+      args:
+        APP_BASE_PATH: ${APP_BASE_PATH:-/}
+        VITE_APP_NAME: ${VITE_APP_NAME:-LinuxLab}
+        VITE_LINUX_DISTRO: ${VITE_LINUX_DISTRO:-debian}
+        VITE_LINUX_MEMORY_MIB: ${VITE_LINUX_MEMORY_MIB:-256}
+        VITE_RUNTIME_ASSET_BASE: ${VITE_RUNTIME_ASSET_BASE:-}
+        VITE_WISP_URL: ${VITE_WISP_URL:-}
+        VITE_ENABLE_PLAYGROUND: ${VITE_ENABLE_PLAYGROUND:-true}
+        VITE_ENABLED_COURSES: ${VITE_ENABLED_COURSES:-}
+    ports:
+      - "127.0.0.1:${HOST_PORT:-3080}:8080"
+    restart: unless-stopped

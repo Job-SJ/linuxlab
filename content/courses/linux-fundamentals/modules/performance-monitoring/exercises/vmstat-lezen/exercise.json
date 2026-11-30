@@ -1,0 +1,21 @@
+{
+  "id": "vmstat-lezen",
+  "title": "Een vmstat-meting bewaren",
+  "description": "Neem twee metingen met een tussenpauze.",
+  "difficulty": "beginner",
+  "estimatedMinutes": 7,
+  "objectives": [
+    "Bewaak proceswachtrijen, contextwissels en interrupts met vmstat."
+  ],
+  "type": "practical",
+  "instructions": "instructions.md",
+  "hints": [
+    "Met > meting.txt bewaar je de uitvoer inclusief koppen."
+  ],
+  "completion": "validation",
+  "validation": "validate.sh",
+  "capabilities": [
+    "bash",
+    "debian"
+  ]
+}

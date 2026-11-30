@@ -1,0 +1,19 @@
+{
+  "id": "linux-fundamentals",
+  "title": "Linux Fundamentals",
+  "description": "Van je eerste commando tot gebruikersbeheer. Bouw stap voor stap een stevige basis in Linux.",
+  "difficulty": "beginner",
+  "language": "nl",
+  "objectives": [
+    "Navigeer en werk efficiënt met Bash en het Linux-bestandssysteem.",
+    "Onderzoek processen, schijven en prestaties met standaardgereedschap.",
+    "Beheer permissies en inspecteer Debian-pakketten."
+  ],
+  "modules": [
+    "basiscommandos",
+    "systeembeheer",
+    "performance-monitoring",
+    "gebruikers-en-permissies",
+    "applicaties-installeren"
+  ]
+}

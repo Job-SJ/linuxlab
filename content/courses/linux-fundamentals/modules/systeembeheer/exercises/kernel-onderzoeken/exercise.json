@@ -1,0 +1,21 @@
+{
+  "id": "kernel-onderzoeken",
+  "title": "De kernel onderzoeken",
+  "description": "Lees live systeeminformatie uit /proc.",
+  "difficulty": "beginner",
+  "estimatedMinutes": 5,
+  "objectives": [
+    "Vind de kernelrelease in het virtuele bestandssysteem."
+  ],
+  "type": "practical",
+  "instructions": "instructions.md",
+  "hints": [
+    "Gebruik cat met > om de inhoud naar een nieuw bestand te sturen."
+  ],
+  "completion": "validation",
+  "validation": "validate.sh",
+  "capabilities": [
+    "bash",
+    "debian"
+  ]
+}

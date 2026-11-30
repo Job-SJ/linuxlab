@@ -1,0 +1,11 @@
+{
+  "id": "systeembeheer",
+  "title": "Systeembeheer",
+  "description": "Onderzoek schijven, processen en informatie uit de kernel.",
+  "exercises": [
+    "schijfruimte",
+    "kernel-onderzoeken",
+    "processen-stoppen",
+    "services-en-logs"
+  ]
+}

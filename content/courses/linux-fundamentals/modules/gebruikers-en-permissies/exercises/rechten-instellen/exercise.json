@@ -1,0 +1,23 @@
+{
+  "id": "rechten-instellen",
+  "title": "Bestandsrechten instellen",
+  "description": "Geef de eigenaar, groep en anderen verschillende rechten.",
+  "difficulty": "beginner",
+  "estimatedMinutes": 6,
+  "objectives": [
+    "Stel numerieke bestandsrechten in en verifieer ze met stat."
+  ],
+  "type": "practical",
+  "instructions": "instructions.md",
+  "hints": [
+    "Leesrecht is 4, schrijfrecht is 2 en uitvoerrecht is 1.",
+    "Met chmod kun je de drie cijfers in één opdracht instellen."
+  ],
+  "completion": "validation",
+  "validation": "validate.sh",
+  "capabilities": [
+    "bash",
+    "debian"
+  ],
+  "setup": "setup.sh"
+}

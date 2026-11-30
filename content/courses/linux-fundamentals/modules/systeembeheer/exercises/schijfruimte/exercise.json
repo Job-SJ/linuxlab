@@ -1,0 +1,23 @@
+{
+  "id": "schijfruimte",
+  "title": "Schijfruimte meten",
+  "description": "Leg een kleine inventaris van bestandsformaten vast.",
+  "difficulty": "beginner",
+  "estimatedMinutes": 8,
+  "objectives": [
+    "Gebruik du om de exacte omvang van een bestand te meten."
+  ],
+  "type": "practical",
+  "instructions": "instructions.md",
+  "hints": [
+    "GNU du -b gebruikt de schijnbare grootte in bytes.",
+    "Je kunt met cut of awk alleen de eerste kolom bewaren."
+  ],
+  "completion": "validation",
+  "validation": "validate.sh",
+  "capabilities": [
+    "bash",
+    "debian"
+  ],
+  "setup": "setup.sh"
+}

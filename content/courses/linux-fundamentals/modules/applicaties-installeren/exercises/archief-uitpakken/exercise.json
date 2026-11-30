@@ -1,0 +1,23 @@
+{
+  "id": "archief-uitpakken",
+  "title": "Een tar-archief uitpakken",
+  "description": "Pak een kleine distributie uit in een aparte map.",
+  "difficulty": "beginner",
+  "estimatedMinutes": 8,
+  "objectives": [
+    "Gebruik tar om een archief in een gekozen doelmap uit te pakken."
+  ],
+  "type": "practical",
+  "instructions": "instructions.md",
+  "hints": [
+    "Gebruik tar -xzf om uit te pakken.",
+    "Met -C geef je de doelmap op."
+  ],
+  "completion": "validation",
+  "validation": "validate.sh",
+  "capabilities": [
+    "bash",
+    "debian"
+  ],
+  "setup": "setup.sh"
+}

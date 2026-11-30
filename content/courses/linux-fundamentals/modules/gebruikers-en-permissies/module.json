@@ -1,0 +1,10 @@
+{
+  "id": "gebruikers-en-permissies",
+  "title": "Gebruikers en permissies",
+  "description": "Beheer toegangsrechten, eigenaarschap en gedeelde mappen.",
+  "exercises": [
+    "rechten-instellen",
+    "gedeelde-map",
+    "accounts-en-sleutels"
+  ]
+}

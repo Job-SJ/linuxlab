@@ -1,0 +1,22 @@
+{
+  "id": "geheugen-rapport",
+  "title": "Geheugen meten",
+  "description": "Maak een klein geheugenrapport van je virtuele machine.",
+  "difficulty": "beginner",
+  "estimatedMinutes": 8,
+  "objectives": [
+    "Lees MemTotal uit /proc/meminfo en bewaar de waarde."
+  ],
+  "type": "practical",
+  "instructions": "instructions.md",
+  "hints": [
+    "Met grep ^MemTotal: selecteer je één regel.",
+    "awk kan met print $2 het tweede veld tonen."
+  ],
+  "completion": "validation",
+  "validation": "validate.sh",
+  "capabilities": [
+    "bash",
+    "debian"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "accounts-en-sleutels",
+  "title": "Accounts, sudo en SSH-sleutels",
+  "description": "Begrijp welke identiteiten en sleutels toegang geven.",
+  "difficulty": "beginner",
+  "estimatedMinutes": 7,
+  "objectives": [
+    "Onderscheid primaire en aanvullende groepen en pas sleutelbeheer toe."
+  ],
+  "type": "open",
+  "instructions": "instructions.md",
+  "hints": [],
+  "completion": "written-answer"
+}

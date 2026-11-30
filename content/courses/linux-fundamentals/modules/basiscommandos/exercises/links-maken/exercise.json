@@ -1,0 +1,22 @@
+{
+  "id": "links-maken",
+  "title": "Symbolische en harde links",
+  "description": "Verwijs op twee manieren naar hetzelfde bestand.",
+  "difficulty": "beginner",
+  "estimatedMinutes": 8,
+  "objectives": [
+    "Herken het verschil tussen een padverwijzing en een gedeelde inode."
+  ],
+  "type": "practical",
+  "instructions": "instructions.md",
+  "hints": [
+    "Gebruik ln voor een harde link. Voeg -s toe voor een symbolische link."
+  ],
+  "completion": "validation",
+  "validation": "validate.sh",
+  "capabilities": [
+    "bash",
+    "debian"
+  ],
+  "setup": "setup.sh"
+}

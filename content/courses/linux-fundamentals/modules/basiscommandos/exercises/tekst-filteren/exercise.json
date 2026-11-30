@@ -1,0 +1,23 @@
+{
+  "id": "tekst-filteren",
+  "title": "Zoeken met grep en pipes",
+  "description": "Haal relevante regels uit een logbestand.",
+  "difficulty": "beginner",
+  "estimatedMinutes": 8,
+  "objectives": [
+    "Combineer grep, sort en uniq via pipes."
+  ],
+  "type": "practical",
+  "instructions": "instructions.md",
+  "hints": [
+    "Met ^ aan het begin van een grep-patroon zoek je vanaf het regelbegin.",
+    "sort -u combineert sorteren en dedupliceren."
+  ],
+  "completion": "validation",
+  "validation": "validate.sh",
+  "capabilities": [
+    "bash",
+    "debian"
+  ],
+  "setup": "setup.sh"
+}

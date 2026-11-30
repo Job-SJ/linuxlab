@@ -1,0 +1,10 @@
+{
+  "id": "applicaties-installeren",
+  "title": "Applicaties installeren",
+  "description": "Pak archieven uit en onderzoek Debian-pakketten en webserverconfiguratie.",
+  "exercises": [
+    "archief-uitpakken",
+    "pakket-bestanden",
+    "apt-en-apache"
+  ]
+}

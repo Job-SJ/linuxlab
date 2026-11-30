@@ -1,0 +1,14 @@
+{
+  "id": "shell-en-path",
+  "title": "De shell, PATH en handleidingen",
+  "description": "Begrijp hoe de shell een opdracht vindt.",
+  "difficulty": "beginner",
+  "estimatedMinutes": 6,
+  "objectives": [
+    "Zoek een executable op en onderscheid shellconfiguratie van systeemdocumentatie."
+  ],
+  "type": "reading",
+  "instructions": "instructions.md",
+  "hints": [],
+  "completion": "acknowledgement"
+}

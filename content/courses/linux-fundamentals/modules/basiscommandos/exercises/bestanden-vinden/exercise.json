@@ -1,0 +1,23 @@
+{
+  "id": "bestanden-vinden",
+  "title": "Bestanden vinden met find",
+  "description": "Doorzoek een mappenboom op bestandsnaam.",
+  "difficulty": "beginner",
+  "estimatedMinutes": 7,
+  "objectives": [
+    "Gebruik find en omleiding om een reproduceerbare bestandenlijst te maken."
+  ],
+  "type": "practical",
+  "instructions": "instructions.md",
+  "hints": [
+    "Geef find de map, -type f en een naamfilter met -name.",
+    "Quote het zoekpatroon en stuur de uitvoer via een pipe naar sort."
+  ],
+  "completion": "validation",
+  "validation": "validate.sh",
+  "capabilities": [
+    "bash",
+    "debian"
+  ],
+  "setup": "setup.sh"
+}

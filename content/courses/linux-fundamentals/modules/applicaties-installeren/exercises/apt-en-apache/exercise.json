@@ -1,0 +1,30 @@
+{
+  "id": "apt-en-apache",
+  "title": "APT en de Apache DocumentRoot",
+  "description": "Lees hoe pakketbeheer en een webserver op Debian samenwerken.",
+  "difficulty": "beginner",
+  "estimatedMinutes": 6,
+  "objectives": [
+    "Onderscheid pakketindex, installatie en oorsprong van statische webbestanden."
+  ],
+  "type": "choice",
+  "instructions": "instructions.md",
+  "hints": [],
+  "completion": "correct-choice",
+  "options": [
+    {
+      "id": "document-root",
+      "label": "DocumentRoot /srv/lesmateriaal"
+    },
+    {
+      "id": "server-name",
+      "label": "ServerName /srv/lesmateriaal"
+    },
+    {
+      "id": "listen",
+      "label": "Listen /srv/lesmateriaal"
+    }
+  ],
+  "correctOption": "document-root",
+  "feedback": "DocumentRoot bepaalt de map van de statische bestanden. De gebruiker van de webserver moet die map kunnen doorlopen en lezen."
+}

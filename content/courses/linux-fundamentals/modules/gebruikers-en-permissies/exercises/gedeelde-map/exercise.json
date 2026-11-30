@@ -1,0 +1,22 @@
+{
+  "id": "gedeelde-map",
+  "title": "Een gedeelde map voorbereiden",
+  "description": "Beheer het setgid-bit en de maprechten.",
+  "difficulty": "beginner",
+  "estimatedMinutes": 8,
+  "objectives": [
+    "Stel een map in zodat nieuwe bestanden de groep van de map erven."
+  ],
+  "type": "practical",
+  "instructions": "instructions.md",
+  "hints": [
+    "Gebruik een viercijferige modus bij chmod. De voorste 2 staat voor setgid."
+  ],
+  "completion": "validation",
+  "validation": "validate.sh",
+  "capabilities": [
+    "bash",
+    "debian"
+  ],
+  "setup": "setup.sh"
+}

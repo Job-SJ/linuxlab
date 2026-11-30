@@ -1,0 +1,10 @@
+{
+  "id": "performance-monitoring",
+  "title": "Performance monitoring",
+  "description": "Interpreteer CPU-belasting, geheugen en activiteit van processen.",
+  "exercises": [
+    "geheugen-rapport",
+    "vmstat-lezen",
+    "cpu-wachtrij"
+  ]
+}

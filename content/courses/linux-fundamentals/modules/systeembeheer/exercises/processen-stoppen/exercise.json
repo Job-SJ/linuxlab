@@ -1,0 +1,22 @@
+{
+  "id": "processen-stoppen",
+  "title": "Een proces beëindigen",
+  "description": "Start een achtergrondtaak en stuur een signaal.",
+  "difficulty": "beginner",
+  "estimatedMinutes": 9,
+  "objectives": [
+    "Gebruik het proces-ID van een zelf gestart proces om het met SIGTERM te stoppen."
+  ],
+  "type": "practical",
+  "instructions": "instructions.md",
+  "hints": [
+    "Met & start je een opdracht op de achtergrond.",
+    "Gebruik kill -TERM met het proces-ID en lees $? direct na wait."
+  ],
+  "completion": "validation",
+  "validation": "validate.sh",
+  "capabilities": [
+    "bash",
+    "debian"
+  ]
+}
