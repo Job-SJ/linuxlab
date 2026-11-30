@@ -4,6 +4,7 @@ import type { Preferences, Progress } from './storage'
 export interface Persistence {
   progress: Progress
   preferences: Preferences
+  theme: 'light' | 'dark'
   updateProgress: (update: (current: Progress) => Progress) => boolean
   updatePreferences: (update: (current: Preferences) => Preferences) => boolean
   storageError: boolean

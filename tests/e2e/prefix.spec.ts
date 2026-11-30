@@ -3,8 +3,12 @@ import { boot, check, command, firstExercise } from './terminal'
 
 test('production assets, direct routes, refresh, and real runtime under /linuxlab/', async ({ page, request, baseURL }) => {
   await page.goto('./')
-  await expect(page.getByRole('heading', { name: 'Learn Linux by using Linux.' })).toBeVisible()
-  await page.getByRole('link', { name: 'Start met leren' }).click()
+  await expect(page.getByRole('heading', { name: 'Overzicht', level: 1 })).toBeVisible()
+  await page.getByRole('navigation', { name: 'Hoofdnavigatie' }).getByRole('link', { name: 'Cursussen' }).click()
+  expect(page.url()).toBe(new URL('cursussen', baseURL).href)
+  await page.reload()
+  await expect(page.getByRole('heading', { name: 'Cursussen', level: 1 })).toBeVisible()
+  await page.getByRole('link', { name: 'Starten' }).click()
   expect(page.url()).toBe(new URL(firstExercise, baseURL).href)
   const root = new URL('./', baseURL)
   const image = new URL('runtime/debian.erofs', root).href

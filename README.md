@@ -1,7 +1,5 @@
 # LinuxLab
 
-**Learn Linux by using Linux.**
-
 LinuxLab is an open-source, account-free Linux learning app. It runs an ARM64 Debian 13 environment in a browser Web Worker using Unkernel. The initial Dutch course contains five modules, 13 hands-on exercises, and five reading or theory exercises. The playground has its own disk and supports up to four shell sessions. Nginx serves static files in production.
 
 ## Run locally
@@ -62,7 +60,7 @@ Copy `.env.example` to `.env` to customize local builds. Environment variables p
 | `VITE_ENABLED_COURSES` | all | Comma-separated stable course IDs. |
 | `HOST_PORT` | `3080` | Compose host port bound to 127.0.0.1. |
 
-Changes to `APP_BASE_PATH` and `VITE_*` take effect after restarting Vite in development or rebuilding the production image. `HOST_PORT` can change when Compose recreates the service. Theme, terminal appearance, and terminal font size can change from Settings at runtime. The Dutch UI language and the slogan are defined in `src/config/app.ts`.
+Changes to `APP_BASE_PATH` and `VITE_*` take effect after restarting Vite in development or rebuilding the production image. `HOST_PORT` can change when Compose recreates the service. Theme, terminal appearance, and terminal font size can change from Settings at runtime. The interface offers light, dark and system themes. New installations start in light mode.
 
 ## Course authoring
 

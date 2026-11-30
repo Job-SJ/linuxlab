@@ -18,12 +18,12 @@ export type Progress = z.infer<typeof progressSchema>
 export const freshProgress = (): Progress => ({ version: 1, completed: {}, answers: {}, evidence: {} })
 export const preferenceSchema = z.object({
   version: z.literal(1),
-  theme: z.enum(['dark', 'light']),
+  theme: z.enum(['light', 'dark', 'system']),
   fontSize: z.number().int().min(12).max(24),
   terminal: z.enum(['graphite', 'midnight', 'light']),
 })
 export type Preferences = z.infer<typeof preferenceSchema>
-export const defaultPreferences: Preferences = { version: 1, theme: 'dark', fontSize: 14, terminal: 'graphite' }
+export const defaultPreferences: Preferences = { version: 1, theme: 'light', fontSize: 14, terminal: 'graphite' }
 
 export function loadStored<T>(storage: Pick<Storage, 'getItem'>, key: string, schema: z.ZodType<T>, fallback: T): T {
   try {

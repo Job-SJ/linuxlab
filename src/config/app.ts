@@ -6,7 +6,7 @@ const memory = Number(env.VITE_LINUX_MEMORY_MIB || 256)
 
 export const config = {
   name: env.VITE_APP_NAME || 'LinuxLab',
-  slogan: 'Learn Linux by using Linux.',
+  repository: 'https://github.com/liron06/linuxlab',
   language: 'nl',
   base: env.BASE_URL,
   version: pkg.version,

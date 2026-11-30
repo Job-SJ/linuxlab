@@ -3,6 +3,7 @@ import { useEffect } from 'react'
 import { config } from '../config/app'
 import { Layout } from './Layout'
 import { Home } from '../features/courses/Home'
+import { CoursesPage } from '../features/courses/CoursesPage'
 import { CoursePage } from '../features/courses/CoursePage'
 import { ExercisePage } from '../features/exercises/ExercisePage'
 import { Playground } from '../features/playground/Playground'
@@ -22,11 +23,12 @@ export function App() {
       <Routes>
         <Route element={<Layout />}>
           <Route index element={<Home />} />
+          <Route path="cursussen" element={<CoursesPage />} />
           <Route path="cursussen/:courseId" element={<CoursePage />} />
           <Route path="oefeningen/:courseId/:moduleId/:exerciseId" element={<ExercisePage />} />
           {config.features.playground && <Route path="speeltuin" element={<Playground />} />}
           <Route path="instellingen" element={<SettingsPage />} />
-          <Route path="*" element={<div className="page"><h1>Pagina niet gevonden</h1><Link to="/" className="text-link">Naar overzicht</Link></div>} />
+          <Route path="*" element={<div className="page"><h1 className="page-title">Pagina niet gevonden</h1><Link to="/" className="text-link">Naar overzicht</Link></div>} />
         </Route>
       </Routes>
     </BrowserRouter>

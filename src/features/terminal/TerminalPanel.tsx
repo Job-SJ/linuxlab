@@ -1,6 +1,7 @@
 import { CircleAlert, LoaderCircle, Maximize, Minimize, Play, Plus, Terminal, X } from 'lucide-react'
 import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { config } from '../../config/app'
+import { usePersistence } from '../progress/context'
 import type { LinuxRuntime, RuntimeState } from '../../runtime/types'
 
 const XtermView = lazy(() => import('./XtermView').then((module) => ({ default: module.XtermView })))
@@ -27,7 +28,7 @@ export function TerminalPanel({ runtime, state, cwd, blocked, preparing, onCaptu
   onCapture?: (text: string) => void
   multiple?: boolean
 }) {
-  const panel = useRef<HTMLElement>(null)
+  const { preferences } = usePersistence()
   const captureRef = useRef<(() => string) | null>(null)
   const [active, setActive] = useState(false)
   const [fullscreen, setFullscreen] = useState(false)
@@ -50,7 +51,7 @@ export function TerminalPanel({ runtime, state, cwd, blocked, preparing, onCaptu
     setTabs(remaining)
   }
 
-  return <section ref={panel} className={`terminal-panel ${fullscreen ? 'terminal-fullscreen' : ''}`} aria-label="Linux-terminal">
+  return <section data-terminal-palette={preferences.terminal} className={`terminal-panel ${fullscreen ? 'terminal-fullscreen' : ''}`} aria-label="Linux-terminal">
     <header className="terminal-bar">
       <div className="terminal-title"><Terminal size={17} /><strong>Terminal</strong><span className="terminal-shell">{config.runtime.distroLabel} · {label}</span></div>
       <div className="terminal-tools">
@@ -76,8 +77,8 @@ export function TerminalPanel({ runtime, state, cwd, blocked, preparing, onCaptu
         : busy ? <Loader>{runtimeLabels[state.status] + '…'}</Loader>
           : state.status === 'error' || state.status === 'idle' ? <div className="terminal-message">
             <span className="terminal-idle-icon">{state.status === 'error' ? <CircleAlert size={25} /> : <Terminal size={27} />}</span>
-            <h3>{state.status === 'error' ? 'Linux kon niet starten' : 'Start je Linux-omgeving'}</h3>
-            <p>{state.status === 'error' ? state.message : `${config.runtime.distroLabel} draait lokaal in je browser. De eerste start downloadt de runtime.`}</p>
+            <h3>{state.status === 'error' ? 'Linux kon niet starten' : 'Start Linux'}</h3>
+            <p>{state.status === 'error' ? state.message : `${config.runtime.distroLabel} draait lokaal in je browser. Bij de eerste start wordt de runtime gedownload.`}</p>
             <button className="button primary" onClick={() => { void runtime.initialize().catch(() => undefined) }}><Play size={16} />{state.status === 'error' ? 'Opnieuw proberen' : 'Linux starten'}</button>
           </div>
             : preparing ? <Loader>Oefenomgeving voorbereiden…</Loader>

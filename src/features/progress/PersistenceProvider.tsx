@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState, type ReactNode } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useState, useSyncExternalStore, type ReactNode } from 'react'
 import { config } from '../../config/app'
 import { PersistenceContext } from './context'
 import { defaultPreferences, freshProgress, loadStored, preferenceSchema, progressSchema, type Preferences, type Progress } from './storage'
@@ -15,10 +15,24 @@ const readPreferences = () => {
   catch { return defaultPreferences }
 }
 
+const colorSchemeQuery = '(prefers-color-scheme: dark)'
+
+function subscribeToColorScheme(listener: () => void) {
+  const query = window.matchMedia(colorSchemeQuery)
+  query.addEventListener('change', listener)
+  return () => query.removeEventListener('change', listener)
+}
+
+function systemPrefersDark() {
+  return window.matchMedia(colorSchemeQuery).matches
+}
+
 export function PersistenceProvider({ children }: { children: ReactNode }) {
   const [progress, setProgress] = useState(readProgress)
   const [preferences, setPreferences] = useState(readPreferences)
   const [storageError, setStorageError] = useState(false)
+  const systemDark = useSyncExternalStore(subscribeToColorScheme, systemPrefersDark)
+  const theme = preferences.theme === 'system' ? (systemDark ? 'dark' : 'light') : preferences.theme
   useEffect(() => {
     const update = (event: StorageEvent) => {
       if (!event.key || event.key === progressKey) setProgress(readProgress())
@@ -27,9 +41,11 @@ export function PersistenceProvider({ children }: { children: ReactNode }) {
     window.addEventListener('storage', update)
     return () => window.removeEventListener('storage', update)
   }, [])
-  useEffect(() => {
-    document.documentElement.dataset.theme = preferences.theme
-  }, [preferences.theme])
+  useLayoutEffect(() => {
+    document.documentElement.dataset.theme = theme
+    const background = getComputedStyle(document.documentElement).getPropertyValue('--page').trim()
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', background)
+  }, [theme])
 
   const updateProgress = useCallback((update: (current: Progress) => Progress) => {
     const value = update(readProgress())
@@ -57,7 +73,7 @@ export function PersistenceProvider({ children }: { children: ReactNode }) {
     }
   }, [])
 
-  return <PersistenceContext.Provider value={{ progress, preferences, updateProgress, updatePreferences, storageError }}>
+  return <PersistenceContext.Provider value={{ progress, preferences, theme, updateProgress, updatePreferences, storageError }}>
     {children}
   </PersistenceContext.Provider>
 }

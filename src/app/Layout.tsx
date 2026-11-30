@@ -1,18 +1,18 @@
-import { BookOpen, ChevronDown, ChevronRight, CircleHelp, FlaskConical, Home, Menu, Moon, PanelLeftClose, PanelLeftOpen, Settings, Sun, Terminal, X } from 'lucide-react'
+import { BookOpen, ChevronDown, ChevronRight, ExternalLink, Github, LayoutGrid, Menu, Moon, PanelLeftClose, PanelLeftOpen, Settings, Sun, Terminal, X } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
 import { Brand } from '../components/Brand'
 import { config } from '../config/app'
-import { coursePath, courses, exercisePath, findCourse, findExercise } from '../features/courses/catalog'
+import { coursePath, exercisePath, findCourse, findExercise } from '../features/courses/catalog'
 import { usePersistence } from '../features/progress/context'
 
 export function Layout() {
   const location = useLocation()
-  const { progress, preferences, updatePreferences, storageError } = usePersistence()
-  const parts = location.pathname.split('/').filter(Boolean)
-  const workspace = parts[0] === 'oefeningen'
-  const exercise = workspace ? findExercise(parts.slice(1).join('/')) : undefined
-  const selectedCourse = (workspace || parts[0] === 'cursussen') ? findCourse(parts[1]) : undefined
+  const { progress, theme, updatePreferences, storageError } = usePersistence()
+  const [section, courseId, moduleId] = location.pathname.split('/').filter(Boolean)
+  const workspace = section === 'oefeningen'
+  const exercise = workspace ? findExercise(location.pathname.slice('/oefeningen/'.length)) : undefined
+  const selectedCourse = workspace || section === 'cursussen' ? findCourse(courseId) : undefined
   const [sidebar, setSidebar] = useState(true)
   const [mobile, setMobile] = useState(false)
   const menu = useRef<HTMLButtonElement>(null)
@@ -35,68 +35,48 @@ export function Layout() {
     setMobile(false)
     menu.current?.focus()
   }
-  const title = selectedCourse ? selectedCourse.title
-    : parts[0] === 'speeltuin' ? 'Speeltuin'
-      : parts[0] === 'instellingen' ? 'Instellingen' : 'Overzicht'
 
-  return <div className={`app-shell ${workspace && !sidebar ? 'sidebar-collapsed' : ''}`}>
+  return <div className={`app-shell ${workspace ? 'workspace-shell' : ''} ${workspace && !sidebar ? 'sidebar-collapsed' : ''}`}>
     <a className="skip-link" href="#main">Naar inhoud</a>
-    {mobile && <button className="mobile-backdrop" onClick={closeMenu} aria-label="Sluit navigatie" />}
+    {mobile && <button className="mobile-backdrop" onClick={closeMenu} aria-label="Sluit navigatie" tabIndex={-1} />}
     <aside id="main-navigation" className={`sidebar ${mobile ? 'mobile-open' : ''}`}>
       <div className="sidebar-brand">
         <Brand />
-        <button className="icon-button mobile-close" ref={closer} onClick={closeMenu} aria-label="Sluit navigatie"><X size={19} /></button>
+        <button className="icon-button mobile-close" ref={closer} onClick={closeMenu} aria-label="Sluit navigatie"><X size={20} /></button>
       </div>
       <nav aria-label="Hoofdnavigatie" className="sidebar-nav">
-        <div className="nav-group">
-          <p>WERKRUIMTE</p>
-          <NavLink end to="/" className="nav-link"><Home size={17} />Overzicht</NavLink>
-          {config.features.playground && <NavLink to="/speeltuin" className="nav-link"><FlaskConical size={17} />Speeltuin</NavLink>}
-          <NavLink to="/instellingen" className="nav-link"><Settings size={17} />Instellingen</NavLink>
-        </div>
-        <div className="nav-group course-navigation">
-          <p>CURSUSSEN</p>
-          {courses.map((course) => <div key={course.id}>
-            <Link to={coursePath(course)} className={`nav-link ${course.id === selectedCourse?.id ? 'active' : ''}`} aria-current={course.id === selectedCourse?.id && !workspace ? 'page' : undefined}>
-              <BookOpen size={17} />{course.title}<ChevronRight size={14} className="nav-end" />
-            </Link>
-            {workspace && selectedCourse?.id === course.id && <div className="sidebar-modules">
-              {course.modules.map((module) => <details key={module.id} open={module.id === parts[2] || undefined}>
-                <summary><ChevronDown size={13} />{module.title}</summary>
-                {module.exercises.map((item) => <NavLink className="exercise-nav-link" to={exercisePath(item)} key={item.key}>
-                  <span className={progress.completed[item.key] ? 'completed-mini' : 'empty-mini'} />{item.title}
-                </NavLink>)}
-              </details>)}
-            </div>}
-          </div>)}
-        </div>
+        <NavLink end to="/" className="nav-link"><LayoutGrid size={18} aria-hidden="true" />Overzicht</NavLink>
+        <NavLink to="/cursussen" className={({ isActive }) => `nav-link ${isActive || workspace ? 'active' : ''}`}><BookOpen size={18} aria-hidden="true" />Cursussen</NavLink>
+        {config.features.playground && <NavLink to="/speeltuin" className="nav-link"><Terminal size={18} aria-hidden="true" />Playground</NavLink>}
+        <NavLink to="/instellingen" className="nav-link"><Settings size={18} aria-hidden="true" />Instellingen</NavLink>
+        <a href={config.repository} target="_blank" rel="noreferrer" className="nav-link github-link"><Github size={18} aria-hidden="true" />GitHub<ExternalLink size={13} className="nav-external" aria-hidden="true" /><span className="sr-only"> (opent in een nieuw tabblad)</span></a>
       </nav>
-      <div className="sidebar-bottom">
-        <Link to="/instellingen#runtime" className="sidebar-note"><span className="sidebar-note-icon"><Terminal size={15} /></span>
-          <span><strong>Linux in je browser</strong><small>Aangedreven door Unkernel</small></span><CircleHelp size={15} className="nav-end" />
-        </Link>
-        <span className="sidebar-version">{config.name.toUpperCase()} <span>v{config.version}</span></span>
-      </div>
+      {workspace && selectedCourse && <nav aria-label="Cursusnavigatie" className="sidebar-modules">
+        <Link to={coursePath(selectedCourse)} className="sidebar-course-title">{selectedCourse.title}</Link>
+        {selectedCourse.modules.map((module) => <details key={module.id} open={module.id === moduleId || undefined}>
+          <summary><ChevronDown size={14} aria-hidden="true" />{module.title}</summary>
+          {module.exercises.map((item) => <NavLink className="exercise-nav-link" to={exercisePath(item)} key={item.key}>
+            <span className={progress.completed[item.key] ? 'completed-mini' : 'empty-mini'} aria-hidden="true" />{item.title}
+          </NavLink>)}
+        </details>)}
+      </nav>}
     </aside>
     <div className="app-main">
       <header className="topbar">
-        <div className="breadcrumbs">
-          <button className="icon-button mobile-menu" ref={menu} aria-label="Open navigatie" aria-expanded={mobile} aria-controls="main-navigation" onClick={() => setMobile(true)}><Menu size={20} /></button>
+        <div className="topbar-start">
+          <button className="icon-button mobile-menu" ref={menu} aria-label="Open navigatie" aria-expanded={mobile} aria-controls="main-navigation" onClick={() => setMobile(true)}><Menu size={21} /></button>
           {workspace && <button className="icon-button desktop-collapse" aria-label={sidebar ? 'Verberg cursusnavigatie' : 'Toon cursusnavigatie'} aria-expanded={sidebar} aria-controls="main-navigation" onClick={() => setSidebar(!sidebar)}>
-            {sidebar ? <PanelLeftClose size={19} /> : <PanelLeftOpen size={19} />}
+            {sidebar ? <PanelLeftClose size={20} /> : <PanelLeftOpen size={20} />}
           </button>}
-          <Link to="/" className="breadcrumb-home">{config.name}</Link>
-          <ChevronRight size={13} className="muted shrink-0" />
-          {workspace && selectedCourse
-            ? <><Link to={coursePath(selectedCourse)}>{title}</Link><ChevronRight size={13} className="muted shrink-0" /><strong>{exercise?.title ?? 'Oefening'}</strong></>
-            : <strong>{title}</strong>}
+          {selectedCourse && <nav aria-label="Broodkruimelpad" className="breadcrumbs">
+            <Link to="/cursussen">Cursussen</Link><ChevronRight size={13} aria-hidden="true" />
+            {exercise ? <><Link to={coursePath(selectedCourse)}>{selectedCourse.title}</Link><ChevronRight size={13} aria-hidden="true" /><span aria-current="page">{exercise.title}</span></>
+              : <span aria-current="page">{selectedCourse.title}</span>}
+          </nav>}
         </div>
-        <div className="flex items-center gap-3">
-          <span className="top-local"><span className="status-dot" /> Browseromgeving</span>
-          <button className="icon-button theme-toggle" aria-label={preferences.theme === 'dark' ? 'Gebruik licht thema' : 'Gebruik donker thema'} onClick={() => updatePreferences((value) => ({ ...value, theme: value.theme === 'dark' ? 'light' : 'dark' }))}>
-            {preferences.theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
-          </button>
-        </div>
+        <button className="icon-button theme-toggle" aria-label={theme === 'dark' ? 'Gebruik licht thema' : 'Gebruik donker thema'} onClick={() => updatePreferences((value) => ({ ...value, theme: theme === 'dark' ? 'light' : 'dark' }))}>
+          {theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
+        </button>
       </header>
       {storageError && <div className="storage-alert" role="alert">Opslaan in je browser is mislukt. Controleer of er vrije opslagruimte is.</div>}
       <main id="main" tabIndex={-1}><Outlet /></main>

@@ -1,4 +1,4 @@
-import { Cpu, Download, HardDrive, Monitor, RotateCcw, Settings, Upload } from 'lucide-react'
+import { Download, RotateCcw, Upload } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { useLocation } from 'react-router-dom'
 import { Confirm } from '../../components/Confirm'
@@ -52,24 +52,24 @@ export function SettingsPage() {
   }
 
   return <div className="page settings-page">
-    <div className="page-heading"><div><span className="tile-icon"><Settings size={22} /></span><h1>Instellingen</h1><p>Pas je leeromgeving aan en beheer gegevens op dit apparaat.</p></div></div>
+    <h1 className="page-title">Instellingen</h1>
     {notice && <p className="notice" role="status">{notice}</p>}
     <section className="card settings-card" aria-labelledby="appearance-heading">
-      <h2 id="appearance-heading"><Monitor size={19} /> Weergave</h2>
-      <div className="settings-row"><label htmlFor="theme">Thema<small>Kleurenschema van {config.name}.</small></label>
-        <select id="theme" value={preferences.theme} onChange={(event) => updatePreferences((value) => ({ ...value, theme: event.target.value as Preferences['theme'] }))}><option value="dark">Donker</option><option value="light">Licht</option></select>
+      <h2 id="appearance-heading">Weergave</h2>
+      <div className="settings-row"><label htmlFor="theme">Thema</label>
+        <select id="theme" value={preferences.theme} onChange={(event) => updatePreferences((value) => ({ ...value, theme: event.target.value as Preferences['theme'] }))}><option value="light">Licht</option><option value="dark">Donker</option><option value="system">Systeem</option></select>
       </div>
-      <div className="settings-row"><label htmlFor="terminal-theme">Terminalkleuren<small>Het kleurenschema van de shell.</small></label>
+      <div className="settings-row"><label htmlFor="terminal-theme">Terminalkleuren</label>
         <select id="terminal-theme" value={preferences.terminal} onChange={(event) => updatePreferences((value) => ({ ...value, terminal: event.target.value as Preferences['terminal'] }))}><option value="graphite">Grafiet</option><option value="midnight">Middernacht</option><option value="light">Licht</option></select>
       </div>
-      <div className="settings-row"><label htmlFor="terminal-font">Terminallettergrootte<small>De grootte geldt voor alle terminals.</small></label>
+      <div className="settings-row"><label htmlFor="terminal-font">Terminallettergrootte</label>
         <select id="terminal-font" value={preferences.fontSize} onChange={(event) => updatePreferences((value) => ({ ...value, fontSize: Number(event.target.value) }))}>
           {Array.from({ length: 13 }, (_, index) => index + 12).map((size) => <option key={size} value={size}>{size} px</option>)}
         </select>
       </div>
     </section>
     <section className="card settings-card" id="gegevens" aria-labelledby="data-heading">
-      <h2 id="data-heading"><HardDrive size={19} /> Voortgang en opslag</h2>
+      <h2 id="data-heading">Voortgang en opslag</h2>
       <p>Je voortgang en instellingen staan in lokale browseropslag. Linux-bestanden staan op aparte IndexedDB-schijven. Als je sitegegevens wist, verlies je beide.</p>
       {storage?.usage !== undefined && <div className="settings-row"><span>Opslaggebruik van deze site<small>Inclusief andere gegevens op hetzelfde domein.</small></span><strong>{formatBytes(storage.usage)}</strong></div>}
       <div className="settings-buttons">
@@ -88,17 +88,17 @@ export function SettingsPage() {
       </div>
     </section>
     <section className="card settings-card" id="runtime" aria-labelledby="runtime-heading">
-      <h2 id="runtime-heading"><Cpu size={19} /> Linux-runtime</h2>
+      <h2 id="runtime-heading">Linux-runtime</h2>
       <p>{config.runtime.distroLabel} · Unkernel {config.unkernelVersion} · v{config.version}</p>
       <div className="settings-row"><span>Cursusomgeving<small>{runtimeLabels[courseState.status]} · Gedeeld met alle oefeningen</small></span>
         <Confirm title="Cursusomgeving resetten?" description="Dit verwijdert alle Linux-bestanden uit de cursusomgeving. Je voortgang en antwoorden blijven bewaard."
           action="Reset cursusomgeving" disabled={!['ready', 'idle', 'error'].includes(courseState.status)} onConfirm={() => { void resetDisk(course, 'De cursusomgeving') }}><RotateCcw size={16} />Reset cursusomgeving</Confirm>
       </div>
-      {config.features.playground && <div className="settings-row"><span>Speeltuin<small>{runtimeLabels[playgroundState.status]} · Eigen schijf</small></span>
-        <Confirm title="Speeltuin resetten?" description="Dit verwijdert alle Linux-bestanden uit de speeltuin." action="Reset speeltuin"
-          disabled={!['ready', 'idle', 'error'].includes(playgroundState.status)} onConfirm={() => { void resetDisk(playground, 'De speeltuin') }}><RotateCcw size={16} />Reset speeltuin</Confirm>
+      {config.features.playground && <div className="settings-row"><span>Playground<small>{runtimeLabels[playgroundState.status]} · Eigen schijf</small></span>
+        <Confirm title="Playground resetten?" description="Dit verwijdert alle Linux-bestanden uit de playground." action="Reset playground"
+          disabled={!['ready', 'idle', 'error'].includes(playgroundState.status)} onConfirm={() => { void resetDisk(playground, 'De playground') }}><RotateCcw size={16} />Reset playground</Confirm>
       </div>}
-    <p className="settings-notices">
+      <p className="settings-notices">
         <a className="text-link" href={`${config.base}runtime/THIRD-PARTY.md`}>Unkernel-licenties</a>
         <a className="text-link" href={`${config.base}runtime/THIRD-PARTY-APP.txt`}>Applicatielicenties</a>
       </p>

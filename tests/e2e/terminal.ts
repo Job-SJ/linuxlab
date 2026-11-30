@@ -2,7 +2,7 @@ import { expect, type Page } from '@playwright/test'
 
 export const firstExercise = 'oefeningen/linux-fundamentals/basiscommandos/eerste-commando'
 export const rows = (page: Page) => page.locator('.terminal-session:visible .xterm-rows')
-export const check = (page: Page) => page.getByRole('button', { name: 'Controleer oefening' })
+export const check = (page: Page) => page.getByRole('button', { name: 'Controleer opdracht' })
 
 export async function boot(page: Page) {
   await page.getByRole('button', { name: 'Linux starten' }).click()

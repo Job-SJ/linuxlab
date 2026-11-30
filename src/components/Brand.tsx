@@ -5,6 +5,6 @@ import { config } from '../config/app'
 export function Brand() {
   return <Link to="/" className="brand" aria-label={config.name + ' startpagina'}>
     <span className="brand-mark"><Terminal size={22} strokeWidth={2.3} /></span>
-    <span>{config.name}<small>LEEROMGEVING</small></span>
+    <span>{config.name}</span>
   </Link>
 }

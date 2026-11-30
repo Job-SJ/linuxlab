@@ -5,12 +5,22 @@ import { useEffect, useRef } from 'react'
 import { usePersistence } from '../progress/context'
 import type { LinuxRuntime } from '../../runtime/types'
 
-const themes: Record<string, ITheme> = {
-  graphite: { background: '#101314', foreground: '#d5ded6', cursor: '#b7ef80', selectionBackground: '#364835', green: '#a9e676', brightGreen: '#c2f596', black: '#111414', white: '#d5ded6' },
-  midnight: { background: '#101629', foreground: '#dbe6fe', cursor: '#9cbcff', selectionBackground: '#344674', green: '#9ce7ba' },
-  light: { background: '#f6f8f3', foreground: '#252d25', cursor: '#355b1c', selectionBackground: '#c5d5af', black: '#252d25', green: '#3f741d', white: '#526449' },
+function terminalTheme(element: HTMLElement): ITheme {
+  const tokens = getComputedStyle(element)
+  const color = (name: string) => tokens.getPropertyValue(`--terminal-${name}`).trim()
+  return {
+    background: color('background'),
+    foreground: color('text'),
+    cursor: color('cursor'),
+    selectionBackground: color('selection'),
+    green: color('green'),
+    brightGreen: color('green'),
+    cyan: color('cyan'),
+    magenta: color('magenta'),
+    black: color('black'),
+    white: color('text'),
+  }
 }
-const mono = '"Geist Mono Variable", ui-monospace, monospace'
 
 function readOutput(term: Terminal) {
   const buffer = term.buffer.normal
@@ -40,9 +50,9 @@ export function XtermView({ runtime, cwd, captureRef, onActive }: {
   const appearance = useRef(preferences)
   useEffect(() => {
     appearance.current = preferences
-    if (!xterm.current) return
+    if (!xterm.current || !host.current) return
     xterm.current.options.fontSize = preferences.fontSize
-    xterm.current.options.theme = themes[preferences.terminal]
+    xterm.current.options.theme = terminalTheme(host.current)
     fitTerm.current?.fit()
   }, [preferences])
 
@@ -50,9 +60,9 @@ export function XtermView({ runtime, cwd, captureRef, onActive }: {
     const element = host.current
     if (!element) return
     const term = new Terminal({
-      fontFamily: mono,
+      fontFamily: getComputedStyle(element).getPropertyValue('--font-mono').trim(),
       fontSize: appearance.current.fontSize,
-      theme: themes[appearance.current.terminal],
+      theme: terminalTheme(element),
       cursorBlink: true,
       scrollback: 1500,
       convertEol: false,

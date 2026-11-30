@@ -1,5 +1,5 @@
-import { ArrowLeft, ArrowRight, BookOpen, Check, ChevronDown, CircleCheck, Clock3, Lightbulb, ListChecks, RotateCcw, Target, Terminal } from 'lucide-react'
-import { useEffect, useState, type KeyboardEvent, type PointerEvent } from 'react'
+import { Check, ChevronDown, CircleCheck } from 'lucide-react'
+import { useEffect, useState, type CSSProperties, type KeyboardEvent, type PointerEvent } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { Confirm } from '../../components/Confirm'
 import { Markdown } from '../../components/Markdown'
@@ -33,17 +33,18 @@ function Splitter({ width, onChange }: { width: number; onChange: (width: number
 }
 
 function Hints({ exercise }: { exercise: Exercise }) {
-  const [shown, setShown] = useState(0)
+  const [shown, setShown] = useState(1)
   if (!exercise.hints.length && !exercise.solutionMarkdown && !exercise.explanationMarkdown) return null
-  return <section className="hints">
-    {!!exercise.hints.length && <>
-      <button className="button secondary" disabled={shown >= exercise.hints.length} onClick={() => setShown(shown + 1)}>
-        <Lightbulb size={16} />{shown === 0 ? 'Toon een hint' : shown < exercise.hints.length ? 'Volgende hint' : 'Alle hints getoond'}
-      </button>
-      {shown > 0 && <ol className="hint-list" aria-live="polite">{exercise.hints.slice(0, shown).map((hint) => <li key={hint}>{hint}</li>)}</ol>}
-    </>}
-    {exercise.explanationMarkdown && <details><summary><ChevronDown size={15} />Uitleg</summary><Markdown source={exercise.explanationMarkdown} /></details>}
-    {exercise.solutionMarkdown && <details><summary><ChevronDown size={15} />Voorbeeldoplossing</summary><Markdown source={exercise.solutionMarkdown} /></details>}
+  return <section className="hints" aria-label="Hulp bij de opdracht">
+    {!!exercise.hints.length && <details className="disclosure">
+      <summary><span className="show-hint">Toon hint</span><span className="hide-hint">Hints</span><ChevronDown size={16} aria-hidden="true" /></summary>
+      <ol className="hint-list" aria-live="polite">
+        {exercise.hints.slice(0, shown).map((hint, index) => <li key={index}>{hint}</li>)}
+      </ol>
+      {shown < exercise.hints.length && <button className="button secondary" onClick={() => setShown(shown + 1)}>Volgende hint</button>}
+    </details>}
+    {exercise.explanationMarkdown && <details className="disclosure"><summary>Uitleg<ChevronDown size={16} aria-hidden="true" /></summary><Markdown source={exercise.explanationMarkdown} /></details>}
+    {exercise.solutionMarkdown && <details className="disclosure"><summary>Voorbeeldoplossing<ChevronDown size={16} aria-hidden="true" /></summary><Markdown source={exercise.solutionMarkdown} /></details>}
   </section>
 }
 
@@ -163,34 +164,37 @@ function Workspace({ course, exercise }: { course: Course; exercise: Exercise })
     }
   }
 
-  const blocked = unavailable ?? (phase === 'error' ? 'Voorbereiden mislukt. Gebruik Oefening resetten om de werkmap opnieuw aan te maken.' : undefined)
+  const blocked = unavailable ?? (phase === 'error' ? 'Voorbereiden mislukt. Kies Opnieuw beginnen om de werkmap opnieuw aan te maken.' : undefined)
   const terminal = practical ? <TerminalPanel runtime={runtime} state={state} cwd={directory} blocked={blocked}
     preparing={state.status === 'ready' && !directory} onCapture={(text) => {
       if (updateProgress((current) => captureEvidence(current, exercise.key, text))) setCapture('Terminaluitvoer vastgelegd.')
     }} /> : undefined
 
   return <div className={`workspace ${practical ? 'practical' : 'theory'}`}>
-    <div className="workspace-context">
-      <Link to={coursePath(course)} className="text-link"><ArrowLeft size={15} />{course.title}</Link>
-      <span>Oefening {position} van {total}</span>
-    </div>
-    <div className="workspace-split" style={practical ? { gridTemplateColumns: `minmax(0, ${width}fr) 16px minmax(0, ${100 - width}fr)` } : undefined}>
-      <section className="card instructions">
-        <div className="exercise-kicker">{practical ? <Terminal size={15} /> : <BookOpen size={15} />}{typeLabels[exercise.type]}<span>·</span><Clock3 size={14} />{exercise.estimatedMinutes} min<span>·</span>{difficultyLabels[exercise.difficulty]}</div>
-        <h1>{exercise.title}</h1>
-        <p className="exercise-description">{exercise.description}</p>
-        {completed && <span className="completed-label"><CircleCheck size={15} />{practical ? 'Eerder voltooid' : 'Voltooid'}</span>}
-        <div className="exercise-objectives"><h2><Target size={17} /> Leerdoelen</h2><ul>{exercise.objectives.map((objective) => <li key={objective}>{objective}</li>)}</ul></div>
+    <header className="workspace-header">
+      <div className="workspace-meta">
+        <span>Opdracht {position} van {total}</span><span aria-hidden="true">·</span><span>{typeLabels[exercise.type]}</span>
+        <span aria-hidden="true">·</span><span>{exercise.estimatedMinutes} min</span><span aria-hidden="true">·</span><span>{difficultyLabels[exercise.difficulty]}</span>
+      </div>
+      <div className="workspace-title">
+        <h1 className="page-title">{exercise.title}</h1>
+        {completed && <span className="completed-label"><CircleCheck size={16} aria-hidden="true" />{practical ? 'Eerder voltooid' : 'Voltooid'}</span>}
+      </div>
+      <p className="exercise-description">{exercise.description}</p>
+    </header>
+    <div className="workspace-split" style={practical ? { '--instruction-width': `${width}fr`, '--terminal-width': `${100 - width}fr` } as CSSProperties : undefined}>
+      <section className="instructions" aria-label="Instructies">
+        <div className="exercise-objectives"><h2>Leerdoelen</h2><ul>{exercise.objectives.map((objective) => <li key={objective}>{objective}</li>)}</ul></div>
         <Markdown source={exercise.markdown} />
         <Hints exercise={exercise} />
         {practical ? <div className="exercise-actions">
           <div className="flex flex-wrap gap-2">
-            <button className="button primary" onClick={() => { void validate() }} disabled={state.status !== 'ready' || phase !== 'ready' || Boolean(unavailable)}><ListChecks size={17} />
-              {phase === 'checking' ? 'Controleren…' : 'Controleer oefening'}
+            <button className="button primary" onClick={() => { void validate() }} disabled={state.status !== 'ready' || phase !== 'ready' || Boolean(unavailable)}>
+              {phase === 'checking' ? 'Controleren…' : 'Controleer opdracht'}
             </button>
-            <Confirm title="Oefening resetten?" description="De bestanden in deze oefenmap worden vervangen door de startbestanden. Je voortgang blijft bewaard."
-              action="Reset oefening" disabled={state.status !== 'ready' || (phase !== 'ready' && phase !== 'error') || Boolean(unavailable)}
-              onConfirm={() => { void reset() }}><RotateCcw size={16} />Oefening resetten</Confirm>
+            <Confirm title="Opnieuw beginnen?" description="De bestanden in deze oefenmap worden vervangen door de startbestanden. Je voortgang blijft bewaard."
+              action="Reset opdracht" disabled={state.status !== 'ready' || (phase !== 'ready' && phase !== 'error') || Boolean(unavailable)}
+              onConfirm={() => { void reset() }}>Opnieuw beginnen</Confirm>
           </div>
           {report && <Feedback report={report} />}
           {capture && <p className="capture-status" role="status">{capture}</p>}
@@ -198,10 +202,10 @@ function Workspace({ course, exercise }: { course: Course; exercise: Exercise })
       </section>
       {terminal && <><Splitter width={width} onChange={setWidth} />{terminal}</>}
     </div>
-    <nav className="exercise-pagination" aria-label="Oefeningnavigatie">
-      {previous ? <Link className="button secondary" to={exercisePath(previous)}><ArrowLeft size={16} />Vorige oefening</Link> : <span />}
-      {next ? <Link className="button secondary" to={exercisePath(next)}>Volgende oefening<ArrowRight size={16} /></Link>
-        : <Link className="button secondary" to={coursePath(course)}>Naar cursusoverzicht<ArrowRight size={16} /></Link>}
+    <nav className="exercise-pagination" aria-label="Opdrachtnavigatie">
+      {previous ? <Link className="button quiet" to={exercisePath(previous)}>Vorige opdracht</Link> : <span />}
+      {next ? <Link className="button quiet" to={exercisePath(next)}>Volgende opdracht</Link>
+        : <Link className="button quiet" to={coursePath(course)}>Naar cursusoverzicht</Link>}
     </nav>
   </div>
 }
@@ -211,5 +215,5 @@ export function ExercisePage() {
   const course = findCourse(courseId)
   const exercise = findExercise(`${courseId}/${moduleId}/${exerciseId}`)
   return course && exercise ? <Workspace key={exercise.key} course={course} exercise={exercise} />
-    : <div className="page"><h1>Oefening niet gevonden</h1><Link to="/" className="text-link">Naar overzicht</Link></div>
+    : <div className="page"><h1 className="page-title">Opdracht niet gevonden</h1><Link to="/" className="text-link">Naar overzicht</Link></div>
 }
