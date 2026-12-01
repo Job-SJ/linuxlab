@@ -172,3 +172,9 @@ LinuxLab application code and original course content are MIT licensed. [MIT lic
 The SDK is MIT. Unkernel's WASM contains GPL-covered code from the Linux kernel and base BusyBox system. The EROFS images contain software under several licenses. The build publishes bundled package license texts at `runtime/THIRD-PARTY-APP.txt` and includes Unkernel's `LICENSE`, `LICENSE-MIT`, and `THIRD-PARTY.md` under `runtime/`. Debian package copyright files are also available in the guest under `/usr/share/doc/*/copyright`. [Pinned upstream notices](https://github.com/pithings/unkernel/blob/61519ce4e5ce3a34fe06d72844a40dbe188673da/THIRD-PARTY.md)
 
 For public binary redistribution, provide the complete corresponding source required by the applicable licenses, with exact revisions and build scripts. The asset preparer generates license notices and fetches binaries. Hosting the corresponding source is a deployment responsibility. Use the pinned Unkernel code and kernel patches, the pinned Alpine BusyBox recipe, and the Debian image recipe and snapshot to identify sources for the exact binaries. The Debian recipe also pins wland and xwayland-satellite. [GPLv2 source terms](https://spdx.org/licenses/GPL-2.0-only.html) · [Unkernel source](https://github.com/pithings/unkernel/tree/61519ce4e5ce3a34fe06d72844a40dbe188673da) · [BusyBox pin](https://github.com/pithings/unkernel/blob/61519ce4e5ce3a34fe06d72844a40dbe188673da/guest/base/pins.sh) · [Debian build pins](https://github.com/pithings/unkernel/blob/61519ce4e5ce3a34fe06d72844a40dbe188673da/guest/distro/debian/pins.sh) · [Debian snapshot](https://snapshot.debian.org/archive/debian/20261116T000000Z/)
+
+## Contributing
+
+Contributions, suggestions, and improvements are always welcome. Feel free to open an issue or submit a pull request.
+
+
